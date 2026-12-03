@@ -138,6 +138,7 @@ chatMessages.scrollTop = chatMessages.scrollHeight;
 
 window.speechSynthesis.cancel();
     chatInput.value = "";
+  
     sendChatButton.disabled = true;
     sendChatButton.textContent = "Thinking...";
 const typingIndicator = document.createElement("p");
@@ -296,14 +297,17 @@ if (SpeechRecognition) {
 const newChatButton = document.getElementById("new-chat");
 
 newChatButton.addEventListener("click", () => {
-    conversationHistory.length = 0;
+   conversationHistory.length = 0;
 
-    chatMessages.innerHTML = "";
-    chatInput.value = "";
+chatMessages.innerHTML = "";
+chatInput.value = "";
 
-    window.speechSynthesis.cancel();
+learningFeedback.textContent = "";
+learningFeedback.hidden = true;
 
-    voiceChatStatus.textContent = "New conversation started!";
+window.speechSynthesis.cancel();
+
+voiceChatStatus.textContent = "New conversation started!";
 
     // Reset message counter
     const chatProgress = document.getElementById("chat-progress");
@@ -336,3 +340,51 @@ document.addEventListener("click", (event) => {
     }
 });
 console.log("END OF SCRIPT REACHED");
+const evaluateChatButton = document.getElementById("evaluate-chat");
+const learningFeedback = document.getElementById("learning-feedback");
+
+evaluateChatButton.addEventListener("click", async () => {
+    learningFeedback.hidden = false;
+
+    const studentMessages = conversationHistory.filter(
+        item => item.role === "user"
+    );
+
+    if (studentMessages.length < 3) {
+        learningFeedback.textContent =
+            "Please send at least 3 messages before evaluation.";
+        return;
+    }
+
+    evaluateChatButton.disabled = true;
+    evaluateChatButton.textContent = "Evaluating...";
+    learningFeedback.textContent = "Analyzing your English performance...";
+
+    try {
+        const response = await fetch("/evaluate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                level: document.getElementById("english-level").value,
+                history: conversationHistory
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Evaluation failed.");
+        }
+
+        learningFeedback.textContent = data.feedback;
+
+    } catch (error) {
+        learningFeedback.textContent = error.message;
+
+    } finally {
+        evaluateChatButton.disabled = false;
+        evaluateChatButton.textContent = "📊 Evaluate My English";
+    }
+});
