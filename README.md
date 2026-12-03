@@ -1,5 +1,8 @@
 # AI English Coach
 
+[![Automated Tests](https://github.com/kharji1986-hub/ai-english-coach/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kharji1986-hub/ai-english-coach/actions/workflows/tests.yml)
+
+
 An AI-powered English learning application designed to help users improve their grammar, vocabulary, written fluency, and communication skills through personalized AI interactions.
 
 ## Live Demo
