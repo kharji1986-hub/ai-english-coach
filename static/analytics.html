@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Performance Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+    margin: 0;
+    padding: 24px;
+}
+main {
+    max-width: 1100px;
+    margin: auto;
+}
+header {
+    margin-bottom: 24px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+.card, .panel {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #00000008;
+}
+.card strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 12px;
+    color: #2563eb;
+}
+.panel {
+    margin-top: 24px;
+}
+.bar {
+    background: #e2e8f0;
+    height: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.fill {
+    background: #2563eb;
+    height: 100%;
+}
+button {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin: 4px;
+}
+a { color: #2563eb; }
+</style>
+</head>
+<body>
+<main>
+<header>
+    <a href="/">Back to AI English Coach</a>
+    <h1>AI Performance Dashboard</h1>
+    <p>Model evaluation and statistical analytics</p>
+</header>
+
+<div class="cards" id="cards"></div>
+
+<section class="panel">
+    <button id="accuracy">Accuracy</button>
+    <button id="latency">Latency</button>
+    <h2 id="chart-title">Evaluation by Category</h2>
+    <div id="chart"></div>
+</section>
+
+<section class="panel">
+    <h2>Evaluation Methodology</h2>
+    <p>Results are based on normalized exact matching
+    against a curated grammar dataset.</p>
+    <p>These results do not establish general model accuracy.</p>
+</section>
+
+<p id="status" role="status"></p>
+</main>
+
+<script>
+let report;
+
+function addCard(label, value) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("span");
+    title.textContent = label;
+
+    const number = document.createElement("strong");
+    number.textContent = value;
+
+    card.append(title, number);
+    document.getElementById("cards").append(card);
+}
+
+function renderBars(items, maximum, unit) {
+    const chart = document.getElementById("chart");
+    chart.replaceChildren();
+
+    for (const [label, value] of items) {
+        const title = document.createElement("p");
+        title.textContent = `${label}: ${value}${unit}`;
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        const fill = document.createElement("div");
+        fill.className = "fill";
+        fill.style.width = `${value / maximum * 100}%`;
+
+        bar.append(fill);
+        chart.append(title, bar);
+    }
+}
+
+function showAccuracy() {
+    if (!report) return;
+
+    document.getElementById("chart-title").textContent =
+        "Evaluation by Category";
+
+    renderBars(
+        Object.entries(report.category_metrics).map(
+            ([name, data]) => [
+                name.replaceAll("_", " "),
+                data.accuracy_percent
+            ]
+        ),
+        100,
+        "%"
+    );
+}
+
+function showLatency() {
+    if (!report) return;
+
+    document.getElementById("chart-title").textContent =
+        "Response Latency";
+
+    const data = report.latency_statistics;
+
+    renderBars(
+        Object.entries(data),
+        Math.max(...Object.values(data)),
+        " s"
+    );
+}
+
+async function loadDashboard() {
+    try {
+        const response = await fetch("/static/analytics-data.json");
+
+        if (!response.ok) {
+            throw new Error("Analytics data unavailable.");
+        }
+
+        report = await response.json();
+
+        addCard("Accuracy", report.overall.accuracy_percent + "%");
+        addCard("Test Cases", report.overall.total_cases);
+        addCard("Mean Latency", report.latency_statistics.mean + " s");
+        addCard("P95 Latency", report.latency_statistics.p95 + " s");
+
+        showAccuracy();
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            error.message;
+    }
+}
+
+document.getElementById("accuracy")
+    .addEventListener("click", showAccuracy);
+
+document.getElementById("latency")
+    .addEventListener("click", showLatency);
+
+loadDashboard();
+</script>
+</body>
+</html>

@@ -1,4 +1,15 @@
 {
+    "advanced_metrics": {
+        "correction_success_rate": 100.0,
+        "correct_sentence_preservation_rate": 100.0,
+        "api_success_rate": 100.0,
+        "average_text_similarity_percent": 100.0
+    },
+    "confidence_interval": {
+        "confidence_level": 95,
+        "lower_percent": 83.89,
+        "upper_percent": 100
+    },
     "overall": {
         "total_cases": 20,
         "passed": 20,
@@ -77,6 +88,7 @@
     "latency_statistics": {
         "mean": 2.894,
         "median": 2.682,
+        "p95": 3.671,
         "minimum": 2.372,
         "maximum": 5.516,
         "standard_deviation": 0.695
