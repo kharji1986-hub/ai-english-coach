@@ -1,0 +1,192 @@
+{
+    "summary": {
+        "total_cases": 20,
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "accuracy_percent": 100.0,
+        "average_latency_seconds": 2.894
+    },
+    "results": [
+        {
+            "id": "grammar_001",
+            "category": "grammar",
+            "input": "He go to school every day.",
+            "expected": "He goes to school every day.",
+            "actual": "He goes to school every day.",
+            "status": "PASS",
+            "latency_seconds": 5.516
+        },
+        {
+            "id": "grammar_002",
+            "category": "grammar",
+            "input": "I go to work yesterday.",
+            "expected": "I went to work yesterday.",
+            "actual": "I went to work yesterday.",
+            "status": "PASS",
+            "latency_seconds": 2.659
+        },
+        {
+            "id": "grammar_003",
+            "category": "grammar",
+            "input": "She have two childrens.",
+            "expected": "She has two children.",
+            "actual": "She has two children.",
+            "status": "PASS",
+            "latency_seconds": 3.16
+        },
+        {
+            "id": "grammar_004",
+            "category": "grammar",
+            "input": "They is playing football.",
+            "expected": "They are playing football.",
+            "actual": "They are playing football.",
+            "status": "PASS",
+            "latency_seconds": 2.725
+        },
+        {
+            "id": "grammar_005",
+            "category": "grammar",
+            "input": "I am interested on learning English.",
+            "expected": "I am interested in learning English.",
+            "actual": "I am interested in learning English.",
+            "status": "PASS",
+            "latency_seconds": 2.794
+        },
+        {
+            "id": "grammar_006",
+            "category": "correct_sentence",
+            "input": "I enjoy reading books.",
+            "expected": "I enjoy reading books.",
+            "actual": "I enjoy reading books.",
+            "status": "PASS",
+            "latency_seconds": 2.694
+        },
+        {
+            "id": "grammar_007",
+            "category": "articles",
+            "input": "She is engineer.",
+            "expected": "She is an engineer.",
+            "actual": "She is an engineer.",
+            "status": "PASS",
+            "latency_seconds": 2.806
+        },
+        {
+            "id": "grammar_008",
+            "category": "past_tense",
+            "input": "He buy a car yesterday.",
+            "expected": "He bought a car yesterday.",
+            "actual": "He bought a car yesterday.",
+            "status": "PASS",
+            "latency_seconds": 3.374
+        },
+        {
+            "id": "grammar_009",
+            "category": "word_order",
+            "input": "I don't know where is he.",
+            "expected": "I don't know where he is.",
+            "actual": "I don't know where he is.",
+            "status": "PASS",
+            "latency_seconds": 2.67
+        },
+        {
+            "id": "grammar_010",
+            "category": "comparatives",
+            "input": "She is more taller than me.",
+            "expected": "She is taller than me.",
+            "actual": "She is taller than me.",
+            "status": "PASS",
+            "latency_seconds": 2.561
+        },
+        {
+            "id": "grammar_011",
+            "category": "modal_verbs",
+            "input": "He can speaks English.",
+            "expected": "He can speak English.",
+            "actual": "He can speak English.",
+            "status": "PASS",
+            "latency_seconds": 2.483
+        },
+        {
+            "id": "grammar_012",
+            "category": "uncountable_nouns",
+            "input": "I need some informations.",
+            "expected": "I need some information.",
+            "actual": "I need some information.",
+            "status": "PASS",
+            "latency_seconds": 2.402
+        },
+        {
+            "id": "grammar_013",
+            "category": "conditionals",
+            "input": "If I will see him, I will tell him.",
+            "expected": "If I see him, I will tell him.",
+            "actual": "If I see him, I will tell him.",
+            "status": "PASS",
+            "latency_seconds": 3.574
+        },
+        {
+            "id": "grammar_014",
+            "category": "present_perfect",
+            "input": "I have saw this movie.",
+            "expected": "I have seen this movie.",
+            "actual": "I have seen this movie.",
+            "status": "PASS",
+            "latency_seconds": 2.633
+        },
+        {
+            "id": "grammar_015",
+            "category": "passive_voice",
+            "input": "The letter was wrote yesterday.",
+            "expected": "The letter was written yesterday.",
+            "actual": "The letter was written yesterday.",
+            "status": "PASS",
+            "latency_seconds": 2.39
+        },
+        {
+            "id": "grammar_016",
+            "category": "gerunds",
+            "input": "She enjoys to swim.",
+            "expected": "She enjoys swimming.",
+            "actual": "She enjoys swimming.",
+            "status": "PASS",
+            "latency_seconds": 2.392
+        },
+        {
+            "id": "grammar_017",
+            "category": "prepositions",
+            "input": "He depends of his parents.",
+            "expected": "He depends on his parents.",
+            "actual": "He depends on his parents.",
+            "status": "PASS",
+            "latency_seconds": 2.534
+        },
+        {
+            "id": "grammar_018",
+            "category": "correct_sentence",
+            "input": "She has been working here for five years.",
+            "expected": "She has been working here for five years.",
+            "actual": "She has been working here for five years.",
+            "status": "PASS",
+            "latency_seconds": 2.7
+        },
+        {
+            "id": "grammar_019",
+            "category": "correct_sentence",
+            "input": "If I were you, I would apologize.",
+            "expected": "If I were you, I would apologize.",
+            "actual": "If I were you, I would apologize.",
+            "status": "PASS",
+            "latency_seconds": 3.432
+        },
+        {
+            "id": "grammar_020",
+            "category": "correct_sentence",
+            "input": "The book was written in 1995.",
+            "expected": "The book was written in 1995.",
+            "actual": "The book was written in 1995.",
+            "status": "PASS",
+            "latency_seconds": 2.372
+        }
+    ]
+}

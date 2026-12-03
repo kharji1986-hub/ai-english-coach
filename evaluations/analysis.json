@@ -1,0 +1,84 @@
+{
+    "overall": {
+        "total_cases": 20,
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "accuracy_percent": 100.0,
+        "average_latency_seconds": 2.894
+    },
+    "category_metrics": {
+        "grammar": {
+            "total": 5,
+            "passed": 5,
+            "accuracy_percent": 100.0
+        },
+        "correct_sentence": {
+            "total": 4,
+            "passed": 4,
+            "accuracy_percent": 100.0
+        },
+        "articles": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "past_tense": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "word_order": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "comparatives": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "modal_verbs": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "uncountable_nouns": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "conditionals": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "present_perfect": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "passive_voice": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "gerunds": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "prepositions": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        }
+    },
+    "latency_statistics": {
+        "mean": 2.894,
+        "median": 2.682,
+        "minimum": 2.372,
+        "maximum": 5.516,
+        "standard_deviation": 0.695
+    }
+}
