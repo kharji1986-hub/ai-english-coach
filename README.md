@@ -113,3 +113,66 @@ Actively developed and deployed.
 Ahmed Alkharji
 
 [GitHub Profile](https://github.com/kharji1986-hub)
+
+## AI Model Evaluation and Statistical Analysis
+
+The project includes an automated evaluation framework
+that benchmarks grammar correction using real OpenAI API
+responses.
+
+### Benchmark Results
+
+| Metric | Result |
+|---|---:|
+| Total evaluation cases | 20 |
+| Grammar categories | 13 |
+| Passed cases | 20 |
+| Failed cases | 0 |
+| API errors | 0 |
+| Normalized exact match accuracy | 100% |
+| Mean response time | 2.894 seconds |
+| Median response time | 2.682 seconds |
+| Minimum response time | 2.372 seconds |
+| Maximum response time | 5.516 seconds |
+| Standard deviation | 0.695 seconds |
+
+### Evaluation Accuracy by Category
+
+![Evaluation Accuracy](evaluations/accuracy_chart.png)
+
+### Response Latency Analysis
+
+![Response Latency](evaluations/latency_chart.png)
+
+### Reproducing the Evaluation
+
+Install the development dependencies:
+
+    pip install -r requirements-dev.txt
+
+Configure your OPENAI_API_KEY environment variable,
+then run:
+
+    python -m evaluations.run_evaluation
+    python -m evaluations.analyze_results
+    python -m evaluations.visualize_results
+
+The evaluation uses real API requests and may incur costs.
+
+### Evaluation Limitations
+
+The reported accuracy represents normalized exact matches
+on a curated dataset of 20 cases. It does not establish
+general model accuracy. Valid alternative corrections
+may be classified as failures.
+
+### Data Science Competencies
+
+- Dataset engineering
+- AI model benchmarking
+- Statistical analysis
+- Performance measurement
+- Data visualization with Matplotlib
+- Automated evaluation and reporting
+- Reproducible evaluation pipelines
+
