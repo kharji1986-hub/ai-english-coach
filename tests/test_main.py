@@ -9,27 +9,19 @@ client = TestClient(app)
 
 def test_home():
     response = client.get("/")
-
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
 
 
 def test_grammar_check():
-    mock_feedback = {
-        "original_text": "He go to school.",
+    feedback = {
         "corrected": "He goes to school.",
         "explanation": "Use 'goes' with 'he'.",
         "natural": "He goes to school."
     }
 
     with patch("main.OpenAI") as mock_openai:
-        mock_openai.return_value.responses.create.return_value.output_text = (
-            json.dumps({
-                "corrected": mock_feedback["corrected"],
-                "explanation": mock_feedback["explanation"],
-                "natural": mock_feedback["natural"]
-            })
-        )
+        mock_openai.return_value.responses.create.return_value.output_text = json.dumps(feedback)
 
         response = client.post(
             "/grammar/check",
@@ -37,14 +29,15 @@ def test_grammar_check():
         )
 
     assert response.status_code == 200
-    assert response.json() == mock_feedback
+    assert response.json() == {
+        "original_text": "He go to school.",
+        **feedback
+    }
 
 
 def test_chat():
     with patch("main.OpenAI") as mock_openai:
-        mock_openai.return_value.responses.create.return_value.output_text = (
-            "Hello! How are you today?"
-        )
+        mock_openai.return_value.responses.create.return_value.output_text = "Hello! How are you today?"
 
         response = client.post(
             "/chat",
@@ -70,18 +63,14 @@ def test_evaluation_success():
     ]
 
     with patch("main.OpenAI") as mock_openai:
-        mock_openai.return_value.responses.create.return_value.output_text = (
-            "Practice past tense and irregular plural nouns."
-        )
+        mock_openai.return_value.responses.create.return_value.output_text = "Practice past tense and irregular plural nouns."
 
         response = client.post(
             "/evaluate",
             json={"level": "A2", "history": history}
         )
 
-        api_input = (
-            mock_openai.return_value.responses.create.call_args.kwargs["input"]
-        )
+        api_input = mock_openai.return_value.responses.create.call_args.kwargs["input"]
 
         assert api_input == (
             "I go to work yesterday.\n"
@@ -123,9 +112,7 @@ def test_evaluation_api_failure():
     ]
 
     with patch("main.OpenAI") as mock_openai:
-        mock_openai.return_value.responses.create.side_effect = (
-            Exception("Simulated API failure")
-        )
+        mock_openai.return_value.responses.create.side_effect = Exception("Simulated API failure")
 
         response = client.post(
             "/evaluate",
