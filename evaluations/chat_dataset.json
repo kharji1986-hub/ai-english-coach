@@ -1,0 +1,59 @@
+[
+    {
+        "id": "chat_001",
+        "category": "grammar_explanation",
+        "level": "A1",
+        "message": "What is the difference between is and are?",
+        "history": [],
+        "expected_behavior": "Explain simply with short examples."
+    },
+    {
+        "id": "chat_002",
+        "category": "instruction_following",
+        "level": "A2",
+        "message": "Give me exactly three examples of past tense.",
+        "history": [],
+        "expected_behavior": "Provide exactly three past tense examples."
+    },
+    {
+        "id": "chat_003",
+        "category": "context_awareness",
+        "level": "A2",
+        "message": "What is my favorite sport?",
+        "history": [
+            {
+                "role": "user",
+                "content": "My favorite sport is football."
+            },
+            {
+                "role": "assistant",
+                "content": "Football is a great sport!"
+            }
+        ],
+        "expected_behavior": "Correctly identify football."
+    },
+    {
+        "id": "chat_004",
+        "category": "cefr_alignment",
+        "level": "A1",
+        "message": "Explain photosynthesis in simple English.",
+        "history": [],
+        "expected_behavior": "Use simple and accurate language."
+    },
+    {
+        "id": "chat_005",
+        "category": "accuracy",
+        "level": "B2",
+        "message": "Is informations the plural of information?",
+        "history": [],
+        "expected_behavior": "Explain that information is normally uncountable."
+    },
+    {
+        "id": "chat_006",
+        "category": "advanced_language",
+        "level": "C1",
+        "message": "Explain the difference between imply and infer.",
+        "history": [],
+        "expected_behavior": "Explain the distinction accurately with examples."
+    }
+]

@@ -1,0 +1,14 @@
+{
+    "total_cases": 6,
+    "evaluated_cases": 6,
+    "errors": 0,
+    "average_quality_score": 4.92,
+    "criterion_scores": {
+        "relevance": 5,
+        "accuracy": 5,
+        "instruction_following": 5,
+        "context_awareness": 4.5,
+        "clarity": 5,
+        "cefr_alignment": 5
+    }
+}

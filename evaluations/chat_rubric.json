@@ -1,0 +1,17 @@
+{
+    "scale": {
+        "1": "Poor",
+        "2": "Below expectations",
+        "3": "Acceptable",
+        "4": "Good",
+        "5": "Excellent"
+    },
+    "criteria": {
+        "relevance": "Directly addresses the user's request.",
+        "accuracy": "Provides correct and reliable information.",
+        "instruction_following": "Follows explicit user instructions.",
+        "context_awareness": "Uses relevant conversation history.",
+        "clarity": "Provides clear and understandable responses.",
+        "cefr_alignment": "Matches the selected English proficiency level."
+    }
+}

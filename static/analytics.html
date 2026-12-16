@@ -76,6 +76,7 @@ a { color: #2563eb; }
 <section class="panel">
     <button id="accuracy">Accuracy</button>
     <button id="latency">Latency</button>
+    <button id="response-quality">Response Quality</button>
     <h2 id="chart-title">Evaluation by Category</h2>
     <div id="chart"></div>
 </section>
@@ -211,6 +212,47 @@ document.getElementById("accuracy")
 
 document.getElementById("latency")
     .addEventListener("click", showLatency);
+
+
+async function showResponseQuality() {
+    const status = document.getElementById("status");
+
+    try {
+        const response = await fetch(
+            "/static/chat-analytics-data.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Chat analytics unavailable.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chart-title").textContent =
+            "LLM Response Quality - Average: " +
+            data.average_quality_score + "/5";
+
+        renderBars(
+            Object.entries(data.criterion_scores).map(
+                ([name, score]) => [
+                    name.replaceAll("_", " "),
+                    score
+                ]
+            ),
+            5,
+            "/5"
+        );
+
+        status.textContent = "";
+
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+document.getElementById("response-quality")
+    .addEventListener("click", showResponseQuality);
+
 
 loadDashboard();
 </script>
