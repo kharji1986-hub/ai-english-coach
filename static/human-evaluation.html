@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Evaluation Tool</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.response {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+.criterion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 4px;
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+select, textarea {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+
+<a href="/static/analytics.html">Back to Dashboard</a>
+
+<h1>Human Evaluation Tool</h1>
+<p>Independent rubric-based AI response assessment</p>
+
+<div class="panel">
+    <h3 id="progress"></h3>
+    <p id="level"></p>
+
+    <h3>Conversation History</h3>
+    <div id="history" class="response"></div>
+
+    <h3>User Message</h3>
+    <div id="message" class="response"></div>
+
+    <h3>Expected Behavior</h3>
+    <div id="expected" class="response"></div>
+
+    <h3>AI Response</h3>
+    <div id="reply" class="response"></div>
+</div>
+
+<div class="panel">
+    <h2>Evaluation Criteria</h2>
+    <p>1 = Poor | 3 = Acceptable | 5 = Excellent</p>
+
+    <div id="criteria"></div>
+
+    <h3>Reviewer Notes</h3>
+    <textarea id="notes" rows="5"></textarea>
+</div>
+
+<button id="previous">Previous</button>
+<button id="next">Next</button>
+<button id="export">Export Human Ratings</button>
+<button id="reset-evaluation"
+        style="background:#b91c1c;">
+    Reset Evaluation
+</button>
+
+
+<p id="status" aria-live="polite"></p>
+
+<script>
+let cases = [];
+let index = 0;
+
+const STORAGE_KEY = "ai-coach-human-evaluation-v1";
+
+function saveProgress() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({cases, index})
+    );
+}
+
+
+const descriptions = {
+    relevance: "Addresses the user's request",
+    accuracy: "Provides correct information",
+    instruction_following: "Follows explicit instructions",
+    context_awareness: "Uses relevant context",
+    clarity: "Provides understandable responses",
+    cefr_alignment: "Matches the selected English level"
+};
+
+function renderCase() {
+    const item = cases[index];
+
+    document.getElementById("progress").textContent =
+        `Case ${index + 1} of ${cases.length}`;
+
+    document.getElementById("level").textContent =
+        `CEFR Level: ${item.level}`;
+
+    document.getElementById("history").textContent =
+        item.history.map(
+            entry => `${entry.role}: ${entry.content}`
+        ).join("\n\n") || "No previous conversation.";
+
+    document.getElementById("message").textContent =
+        item.message;
+
+    document.getElementById("expected").textContent =
+        item.expected_behavior;
+
+    document.getElementById("reply").textContent =
+        item.reply;
+
+    document.getElementById("notes").value =
+        item.reviewer_notes;
+
+    const container = document.getElementById("criteria");
+    container.replaceChildren();
+
+    Object.keys(item.scores).forEach(name => {
+        const row = document.createElement("div");
+        row.className = "criterion";
+
+        const label = document.createElement("label");
+        label.textContent =
+            name.replaceAll("_", " ").toUpperCase()
+            + " — " + descriptions[name];
+
+        const select = document.createElement("select");
+        select.id = "score-" + name;
+        label.htmlFor = select.id;
+
+        const empty = new Option("Select score", "");
+        select.add(empty);
+
+        for (let score = 1; score <= 5; score++) {
+            select.add(new Option(score, score));
+        }
+
+        select.value = item.scores[name] ?? "";
+
+        select.addEventListener("change", () => {
+            item.scores[name] = select.value
+                ? Number(select.value)
+                : null;
+            saveProgress();
+        });
+
+        row.append(label, select);
+        container.append(row);
+    });
+
+    document.getElementById("previous").disabled =
+        index === 0;
+
+    document.getElementById("next").disabled =
+        index === cases.length - 1;
+}
+
+document.getElementById("notes")
+    .addEventListener("input", event => {
+        cases[index].reviewer_notes = event.target.value;
+        saveProgress();
+    });
+
+document.getElementById("previous")
+    .addEventListener("click", () => {
+        if (index > 0) {
+            index--;
+            saveProgress();
+            renderCase();
+        }
+    });
+
+document.getElementById("next")
+    .addEventListener("click", () => {
+        if (index < cases.length - 1) {
+            index++;
+            saveProgress();
+            renderCase();
+        }
+    });
+
+document.getElementById("export")
+    .addEventListener("click", () => {
+        const incomplete = cases.some(item =>
+            Object.values(item.scores).some(
+                score => !Number.isInteger(score)
+                    || score < 1 || score > 5
+            )
+        );
+
+        if (incomplete) {
+            document.getElementById("status").textContent =
+                "Please complete all ratings before exporting.";
+            return;
+        }
+
+        const blob = new Blob(
+            [JSON.stringify(cases, null, 4)],
+            {type: "application/json"}
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "human_ratings.json";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+async function loadCases() {
+    try {
+        const response = await fetch(
+            "/static/human-evaluation-data.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load evaluation data.");
+        }
+
+        cases = await response.json();
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            try {
+                const previous = JSON.parse(saved);
+
+                if (Array.isArray(previous.cases) &&
+                    previous.cases.length === cases.length &&
+                    previous.cases.every((item, i) =>
+                        item.id === cases[i].id &&
+                        item.reply === cases[i].reply &&
+                        item.message === cases[i].message
+                    )) {
+
+                    cases.forEach((item, i) => {
+                        for (const name of Object.keys(item.scores)) {
+                            const score = previous.cases[i].scores?.[name];
+
+                            if (Number.isInteger(score) &&
+                                score >= 1 && score <= 5) {
+                                item.scores[name] = score;
+                            }
+                        }
+
+                        item.reviewer_notes =
+                            previous.cases[i].reviewer_notes || "";
+                    });
+
+                    index = Number.isInteger(previous.index)
+                        ? Math.max(0, Math.min(
+                            previous.index, cases.length - 1
+                        ))
+                        : 0;
+                }
+            } catch (error) {
+                console.warn("Saved progress could not be restored.");
+            }
+        }
+
+        if (!cases.length) {
+            throw new Error("No evaluation cases available.");
+        }
+
+        renderCase();
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            error.message;
+    }
+}
+
+
+document.getElementById("reset-evaluation")
+    .addEventListener("click", () => {
+
+        if (!confirm("Delete all ratings and start again?")) {
+            return;
+        }
+
+        cases.forEach(item => {
+            Object.keys(item.scores).forEach(name => {
+                item.scores[name] = null;
+            });
+
+            item.reviewer_notes = "";
+        });
+
+        index = 0;
+
+        localStorage.removeItem(STORAGE_KEY);
+
+        renderCase();
+
+        document.getElementById("status").textContent =
+            "Evaluation reset successfully.";
+    });
+
+
+loadCases();
+</script>
+
+</body>
+</html>
