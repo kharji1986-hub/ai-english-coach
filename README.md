@@ -176,3 +176,21 @@ may be classified as failures.
 - Automated evaluation and reporting
 - Reproducible evaluation pipelines
 
+
+## Interactive AI Performance Dashboard
+
+Explore the interactive analytics dashboard:
+
+[Launch AI Performance Dashboard](https://ai-english-coach-1sr6.onrender.com/static/analytics.html)
+
+Features:
+
+- Interactive accuracy and latency charts
+- Category-level performance analysis
+- P95 latency measurement
+- Statistical performance metrics
+- Responsive dashboard design
+
+The dashboard displays saved benchmark results,
+not real-time production monitoring.
+
