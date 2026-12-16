@@ -194,3 +194,56 @@ Features:
 The dashboard displays saved benchmark results,
 not real-time production monitoring.
 
+
+## LLM-as-a-Judge Response Evaluation
+
+The project includes a rubric-based evaluation pipeline
+for assessing AI-generated conversational responses.
+
+### Evaluation Results
+
+| Criterion | Average Score |
+|---|---:|
+| Relevance | 5.00/5 |
+| Accuracy | 5.00/5 |
+| Instruction Following | 5.00/5 |
+| Context Awareness | 4.50/5 |
+| Clarity | 5.00/5 |
+| CEFR Alignment | 5.00/5 |
+| Overall Quality | 4.92/5 |
+
+- Total evaluation cases: 6
+- Successfully evaluated: 6
+- Technical errors: 0
+- Judge model: GPT-4.1-mini
+
+### Response Quality Visualization
+
+![LLM Response Quality](evaluations/chat_quality_chart.png)
+
+### Technical Implementation
+
+- Rubric-based response evaluation
+- LLM-as-a-Judge architecture
+- Structured outputs using JSON Schema
+- Automated score validation
+- Error analysis and weakness identification
+- Interactive quality analytics dashboard
+
+### Reproducing the Evaluation
+
+    python -m evaluations.run_chat_evaluation
+    python -m evaluations.analyze_chat_results
+    python -m evaluations.visualize_chat_results
+
+The first command uses real API requests and may incur costs.
+
+### Evaluation Limitations
+
+The benchmark uses a small curated dataset.
+The same model is used for response generation and judging,
+which may introduce evaluation bias.
+
+The reported scores are automated quality assessments,
+not independently validated measures of general accuracy.
+
