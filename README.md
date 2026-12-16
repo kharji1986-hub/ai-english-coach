@@ -247,3 +247,43 @@ which may introduce evaluation bias.
 The reported scores are automated quality assessments,
 not independently validated measures of general accuracy.
 
+
+## Human vs AI Evaluation Agreement
+
+The project includes a human evaluation interface
+and statistical comparison between human and AI ratings.
+
+### Agreement Results
+
+| Metric | Result |
+|---|---:|
+| Human Average | 5.00/5 |
+| AI Average | 4.92/5 |
+| Exact Agreement | 94.44% |
+| Mean Absolute Error | 0.0833 |
+| Quadratic Weighted Kappa | 0.00 |
+| Evaluation Cases | 6 |
+| Rating Pairs | 36 |
+
+![Human vs AI Agreement](evaluations/agreement_chart.png)
+
+### Statistical Interpretation
+
+The human and AI ratings matched in 34 of 36 comparisons.
+
+Human ratings were constant at the maximum score,
+which limits the usefulness of weighted Kappa.
+
+These exploratory results do not establish general
+evaluation reliability. The human reviewer had prior
+exposure to automated scores, and the dataset is small.
+
+### Technical Skills
+
+- Human-in-the-Loop Evaluation
+- Inter-Rater Agreement Analysis
+- Quadratic Weighted Cohen's Kappa
+- Mean Absolute Error
+- Statistical Data Visualization
+- Evaluation Data Validation
+

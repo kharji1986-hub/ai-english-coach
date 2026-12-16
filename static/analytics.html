@@ -266,5 +266,84 @@ loadDashboard();
     </a>
 </div>
 
-</body>
+
+<section id="agreement-section"
+         style="background:white; padding:24px;
+         margin:24px 0; border-radius:12px;">
+
+    <h2>Human vs AI Agreement</h2>
+
+    <p>Human and automated rating comparison and statistical analysis</p>
+
+    <div id="agreement-metrics"
+         style="display:grid;
+         grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+         gap:16px;">
+    </div>
+
+    <p style="line-height:1.6; color:#475569;">
+        Results are exploratory. The benchmark contains six cases.
+        Human ratings are constant, limiting the interpretation
+        of chance-adjusted agreement metrics.
+        The human reviewer had prior exposure to AI scores.
+    </p>
+
+</section>
+
+<script>
+async function loadAgreement() {
+    const container =
+        document.getElementById("agreement-metrics");
+
+    try {
+        const response = await fetch(
+            "/static/agreement-data.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Agreement data unavailable.");
+        }
+
+        const data = await response.json();
+        const metrics = data.overall;
+
+        const values = [
+            ["Human Average", metrics.human_average + "/5"],
+            ["AI Average", metrics.ai_average + "/5"],
+            ["Exact Agreement",
+                metrics.exact_agreement_percent + "%"],
+            ["Mean Absolute Error",
+                metrics.mean_absolute_error],
+            ["Weighted Kappa",
+                metrics.quadratic_weighted_kappa ?? "N/A"],
+            ["Rating Pairs", metrics.rating_pairs]
+        ];
+
+        container.replaceChildren();
+
+        values.forEach(([label, value]) => {
+            const card = document.createElement("div");
+
+            card.style.cssText =
+                "background:#f1f5f9;padding:18px;" +
+                "border-radius:10px;";
+
+            const heading = document.createElement("p");
+            heading.textContent = label;
+
+            const number = document.createElement("h2");
+            number.textContent = value;
+
+            card.append(heading, number);
+            container.append(card);
+        });
+
+    } catch (error) {
+        container.textContent = error.message;
+    }
+}
+
+loadAgreement();
+</script>
+\n</body>
 </html>

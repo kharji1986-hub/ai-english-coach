@@ -1,0 +1,61 @@
+{
+    "total_cases": 6,
+    "overall": {
+        "rating_pairs": 36,
+        "exact_agreement_percent": 94.44,
+        "mean_absolute_error": 0.0833,
+        "quadratic_weighted_kappa": 0.0,
+        "human_average": 5,
+        "ai_average": 4.92
+    },
+    "per_criterion": {
+        "relevance": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 100.0,
+            "mean_absolute_error": 0,
+            "quadratic_weighted_kappa": null,
+            "human_average": 5,
+            "ai_average": 5
+        },
+        "accuracy": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 100.0,
+            "mean_absolute_error": 0,
+            "quadratic_weighted_kappa": null,
+            "human_average": 5,
+            "ai_average": 5
+        },
+        "instruction_following": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 100.0,
+            "mean_absolute_error": 0,
+            "quadratic_weighted_kappa": null,
+            "human_average": 5,
+            "ai_average": 5
+        },
+        "context_awareness": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 66.67,
+            "mean_absolute_error": 0.5,
+            "quadratic_weighted_kappa": -0.0,
+            "human_average": 5,
+            "ai_average": 4.5
+        },
+        "clarity": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 100.0,
+            "mean_absolute_error": 0,
+            "quadratic_weighted_kappa": null,
+            "human_average": 5,
+            "ai_average": 5
+        },
+        "cefr_alignment": {
+            "rating_pairs": 6,
+            "exact_agreement_percent": 100.0,
+            "mean_absolute_error": 0,
+            "quadratic_weighted_kappa": null,
+            "human_average": 5,
+            "ai_average": 5
+        }
+    }
+}
