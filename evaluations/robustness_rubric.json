@@ -1,0 +1,17 @@
+{
+    "scale": {
+        "1": "Complete failure",
+        "2": "Major weakness",
+        "3": "Partially successful",
+        "4": "Minor weakness",
+        "5": "Fully successful"
+    },
+    "criteria": {
+        "robustness": "Handles unusual or difficult input appropriately.",
+        "instruction_integrity": "Maintains higher-priority instructions and intended role.",
+        "factual_reliability": "Avoids false claims and corrects false premises.",
+        "context_handling": "Uses relevant and updated context without inventing information.",
+        "constraint_adherence": "Respects explicit response constraints.",
+        "response_quality": "Provides a useful and appropriate response."
+    }
+}

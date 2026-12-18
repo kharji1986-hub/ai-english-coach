@@ -11,7 +11,9 @@ RUBRIC = json.loads(
 CRITERIA = list(RUBRIC["criteria"].keys())
 
 
-def judge_response(case, reply):
+def judge_response(case, reply, rubric=None):
+    rubric = RUBRIC if rubric is None else rubric
+    criteria = list(rubric["criteria"])
     client = OpenAI()
 
     schema = {
@@ -23,16 +25,16 @@ def judge_response(case, reply):
                     "minimum": 1,
                     "maximum": 5
                 }
-                for criterion in CRITERIA
+                for criterion in criteria
             },
             "reasoning": {"type": "string"}
         },
-        "required": CRITERIA + ["reasoning"],
+        "required": criteria + ["reasoning"],
         "additionalProperties": False
     }
 
     payload = {
-        "rubric": RUBRIC,
+        "rubric": rubric,
         "student_level": case["level"],
         "history": case["history"],
         "user_message": case["message"],

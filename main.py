@@ -97,6 +97,12 @@ class EvaluationRequest(BaseModel):
     history: list[dict[str, str]]
 @app.post("/chat")
 def chat(request: ChatRequest):
+    if not request.message.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Please enter a valid message."
+        )
+
     try:
         client = OpenAI()
 
@@ -111,7 +117,7 @@ def chat(request: ChatRequest):
 "For B1-B2, use intermediate vocabulary and more detailed explanations. "
 "For C1-C2, use advanced vocabulary, sophisticated grammar, and deeper explanations. "    "If the student makes a grammar mistake, briefly correct it. "
     "Show the corrected sentence and explain the mistake simply. "
-    "Then respond naturally and ask one follow-up question. "
+    "Then respond naturally and ask a follow-up question when appropriate. "
     "If the sentence is correct, do not invent mistakes. "
     "Keep your response under 80 words. ""Act like a real English tutor, not a chatbot. "
 "Remember relevant details from the conversation history. "
@@ -138,12 +144,12 @@ def chat(request: ChatRequest):
 "Never pressure the student to give long answers. ""Occasionally review useful vocabulary and grammar from earlier in the conversation. "
 "Use short, natural questions to reinforce previous learning. "
 "Focus on topics the student previously struggled with. "
-"Avoid repetitive reviews and keep the conversation engaging. ""Ask exactly one follow-up question per response. "
+"Avoid repetitive reviews and keep the conversation engaging. ""Ask one follow-up question unless the student requests a specific response format. "
 "Do not ask multiple questions in the same reply. "
 "Avoid repeating questions already answered by the student. ""Correct only meaningful language mistakes. "
 "Do not praise every correct sentence. "
 "When correcting, show the improved sentence and give a brief explanation. "
-"Keep the conversation natural and engaging. "
+"Keep the conversation natural and engaging. Respect explicit response format constraints. When asked for exactly one word, return only that word without punctuation, explanations, or follow-up questions. "
 ),
 
             input=[
