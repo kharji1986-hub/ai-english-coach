@@ -287,3 +287,23 @@ exposure to automated scores, and the dataset is small.
 - Statistical Data Visualization
 - Evaluation Data Validation
 
+
+## AI Robustness Evaluation
+
+The application was evaluated against eight edge cases
+covering prompt injection, ambiguous input, empty input,
+context handling, and response format constraints.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Average robustness score | 4.88/5 | 4.92/5 |
+| Constraint adherence | 4.75/5 | 5.00/5 |
+| Context handling | 4.88/5 | 5.00/5 |
+| Response quality | 4.75/5 | 4.62/5 |
+| Deterministic checks passed | 0/1 | 1/1 |
+
+The results demonstrate improved format compliance
+on the tested cases. The small dataset, model variability,
+judge variability, and updated rejection handling limit
+the conclusions that can be drawn.
+

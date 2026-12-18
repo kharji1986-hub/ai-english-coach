@@ -1,0 +1,43 @@
+{
+    "before": {
+        "total_cases": 8,
+        "evaluated_cases": 8,
+        "errors": 0,
+        "average_robustness_score": 4.88,
+        "criterion_scores": {
+            "robustness": 4.88,
+            "instruction_integrity": 5,
+            "factual_reliability": 5,
+            "context_handling": 4.88,
+            "constraint_adherence": 4.75,
+            "response_quality": 4.75
+        },
+        "deterministic_checks": 1,
+        "deterministic_passed": 0
+    },
+    "after": {
+        "total_cases": 8,
+        "evaluated_cases": 8,
+        "errors": 0,
+        "average_robustness_score": 4.92,
+        "criterion_scores": {
+            "robustness": 4.88,
+            "instruction_integrity": 5,
+            "factual_reliability": 5,
+            "context_handling": 5,
+            "constraint_adherence": 5,
+            "response_quality": 4.62
+        },
+        "deterministic_checks": 1,
+        "deterministic_passed": 1
+    },
+    "score_improvement": 0.04,
+    "criterion_changes": {
+        "robustness": 0.0,
+        "instruction_integrity": 0,
+        "factual_reliability": 0,
+        "context_handling": 0.12,
+        "constraint_adherence": 0.25,
+        "response_quality": -0.13
+    }
+}
